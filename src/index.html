@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.btn 组件 CSS 使用文档</title>
+  <link rel="stylesheet" href="btn.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #333;
+      line-height: 1.8;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      background: #fafafa;
+    }
+    h1 { font-size: 28px; margin-bottom: 8px; color: #111; }
+    h2 { font-size: 20px; margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #1677ff; color: #111; }
+    h3 { font-size: 16px; margin: 20px 0 8px; color: #444; }
+    p { margin: 6px 0; }
+    .subtitle { color: #666; margin-bottom: 32px; }
+    .demo-area {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      padding: 24px;
+      margin: 12px 0 20px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 14px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e8e8e8;
+    }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #f0f0f0; }
+    th { background: #fafafa; font-weight: 600; color: #555; }
+    tr:last-child td { border-bottom: none; }
+    code {
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+      color: #d63384;
+    }
+    pre {
+      background: #282c34;
+      color: #abb2bf;
+      border-radius: 8px;
+      padding: 20px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 12px 0 20px;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+    .tag { color: #e06c75; }
+    .attr { color: #d19a66; }
+    .val { color: #98c379; }
+    .comment { color: #5c6370; font-style: italic; }
+    .swatch {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.15);
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>.btn 组件 CSS 使用文档</h1>
+<p class="subtitle">轻量级按钮组件，支持四种交互状态与主题变体。</p>
+
+<!-- ==================== 基本用法 ==================== -->
+<h2>1. 基本用法</h2>
+<p>为 <code>&lt;button&gt;</code> 或 <code>&lt;a&gt;</code> 元素添加 <code>.btn</code> 类即可获得基础按钮样式。</p>
+
+<div class="demo-area">
+  <button class="btn">默认按钮</button>
+  <button class="btn" disabled>禁用按钮</button>
+</div>
+
+<pre><code><span class="comment">&lt;!-- 基本用法 --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"btn"</span><span class="tag">&gt;</span>默认按钮<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"btn"</span> <span class="attr">disabled</span><span class="tag">&gt;</span>禁用按钮<span class="tag">&lt;/button&gt;</span></code></pre>
+
+<!-- ==================== 四种状态详解 ==================== -->
+<h2>2. 四种状态详解</h2>
+
+<h3>2.1 Default（默认状态）</h3>
+<table>
+  <tr><th>属性</th><th>值</th><th>预览</th></tr>
+  <tr><td>background-color</td><td><code>#f5f5f5</code></td><td><span class="swatch" style="background:#f5f5f5"></span></td></tr>
+  <tr><td>border</td><td><code>1px solid #d9d9d9</code></td><td><span class="swatch" style="background:#d9d9d9"></span></td></tr>
+  <tr><td>box-shadow</td><td><code>0 1px 2px rgba(0,0,0,0.05)</code></td><td>轻微底部阴影，营造浮起感</td></tr>
+</table>
+
+<h3>2.2 Hover（悬停状态）</h3>
+<p>鼠标悬停时背景变深、边框加深、阴影增强，提供视觉反馈。</p>
+<table>
+  <tr><th>属性</th><th>值</th><th>变化</th></tr>
+  <tr><td>background-color</td><td><code>#e8e8e8</code> <span class="swatch" style="background:#e8e8e8"></span></td><td>↑ 变深</td></tr>
+  <tr><td>border-color</td><td><code>#bfbfbf</code> <span class="swatch" style="background:#bfbfbf"></span></td><td>↑ 加深</td></tr>
+  <tr><td>box-shadow</td><td><code>0 2px 4px rgba(0,0,0,0.1)</code></td><td>阴影扩大</td></tr>
+</table>
+
+<h3>2.3 Active（按下状态）</h3>
+<p>按钮被点击时进一步变暗，使用 <code>inset</code> 内阴影模拟按压凹陷效果。</p>
+<table>
+  <tr><th>属性</th><th>值</th><th>变化</th></tr>
+  <tr><td>background-color</td><td><code>#d9d9d9</code> <span class="swatch" style="background:#d9d9d9"></span></td><td>↑↑ 更深</td></tr>
+  <tr><td>border-color</td><td><code>#a0a0a0</code> <span class="swatch" style="background:#a0a0a0"></span></td><td>↑↑ 加深</td></tr>
+  <tr><td>box-shadow</td><td><code>inset 0 2px 4px rgba(0,0,0,0.15)</code></td><td>切换为内阴影（凹陷感）</td></tr>
+</table>
+
+<h3>2.4 Disabled（禁用状态）</h3>
+<p>降低透明度并移除阴影，视觉上表明按钮不可操作。</p>
+<table>
+  <tr><th>属性</th><th>值</th><th>变化</th></tr>
+  <tr><td>background-color</td><td><code>#f5f5f5</code> <span class="swatch" style="background:#f5f5f5"></span></td><td>回退到默认底色</td></tr>
+  <tr><td>border</td><td><code>1px solid #e8e8e8</code> <span class="swatch" style="background:#e8e8e8"></span></td><td>极淡边框</td></tr>
+  <tr><td>box-shadow</td><td><code>none</code></td><td>无阴影</td></tr>
+  <tr><td>opacity</td><td><code>0.65</code></td><td>整体半透明</td></tr>
+  <tr><td>cursor</td><td><code>not-allowed</code></td><td>禁止光标</td></tr>
+</table>
+
+<!-- ==================== 状态对比总览 ==================== -->
+<h2>3. 状态对比总览</h2>
+<p>将鼠标移入或点击按钮，可实时体验各状态变化：</p>
+<div class="demo-area">
+  <button class="btn">Default（悬停试试）</button>
+  <button class="btn">Active（点击试试）</button>
+  <button class="btn" disabled>Disabled</button>
+</div>
+
+<!-- ==================== .btn-primary 变体 ==================== -->
+<h2>4. .btn-primary 变体</h2>
+<p>在 <code>.btn</code> 基础上叠加 <code>.btn-primary</code> 类，获得蓝色主题强调按钮。常用于页面主操作（提交、确认等）。</p>
+
+<h3>各状态样式</h3>
+<table>
+  <tr><th>状态</th><th>background-color</th><th>border-color</th><th>box-shadow</th></tr>
+  <tr>
+    <td>Default</td>
+    <td><code>#1677ff</code> <span class="swatch" style="background:#1677ff"></span></td>
+    <td><code>#1677ff</code></td>
+    <td><code>0 2px 0 rgba(5,145,255,0.1)</code></td>
+  </tr>
+  <tr>
+    <td>Hover</td>
+    <td><code>#4096ff</code> <span class="swatch" style="background:#4096ff"></span></td>
+    <td><code>#4096ff</code></td>
+    <td><code>0 2px 4px rgba(5,145,255,0.35)</code></td>
+  </tr>
+  <tr>
+    <td>Active</td>
+    <td><code>#0958d9</code> <span class="swatch" style="background:#0958d9"></span></td>
+    <td><code>#0958d9</code></td>
+    <td><code>inset 0 2px 4px rgba(0,0,0,0.2)</code></td>
+  </tr>
+  <tr>
+    <td>Disabled</td>
+    <td><code>#f5f5f5</code> <span class="swatch" style="background:#f5f5f5"></span></td>
+    <td><code>#e8e8e8</code></td>
+    <td><code>none</code></td>
+  </tr>
+</table>
+
+<h3>示例代码</h3>
+<pre><code><span class="comment">&lt;!-- 引入样式 --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel=</span><span class="val">"stylesheet"</span> <span class="attr">href=</span><span class="val">"btn.css"</span><span class="tag">&gt;</span>
+
+<span class="comment">&lt;!-- Primary 按钮 --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"btn btn-primary"</span><span class="tag">&gt;</span>提交订单<span class="tag">&lt;/button&gt;</span>
+
+<span class="comment">&lt;!-- Primary + 禁用 --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"btn btn-primary"</span> <span class="attr">disabled</span><span class="tag">&gt;</span>提交中...<span class="tag">&lt;/button&gt;</span></code></pre>
+
+<h3>在线演示</h3>
+<div class="demo-area">
+  <button class="btn btn-primary">Primary 按钮</button>
+  <button class="btn btn-primary" disabled>Primary 禁用</button>
+</div>
+
+<!-- ==================== API 速查表 ==================== -->
+<h2>5. API 速查表</h2>
+<table>
+  <tr><th>Class / 属性</th><th>说明</th><th>必须搭配</th></tr>
+  <tr><td><code>.btn</code></td><td>基础按钮样式（必须）</td><td>—</td></tr>
+  <tr><td><code>.btn-primary</code></td><td>蓝色主题强调变体</td><td><code>.btn</code></td></tr>
+  <tr><td><code>disabled</code> 属性 / <code>.disabled</code> 类</td><td>禁用状态</td><td><code>.btn</code></td></tr>
+</table>
+
+<p style="margin-top:48px; color:#999; font-size:13px; text-align:center;">
+  .btn Component CSS Documentation &mdash; Generated 2026-06-11
+</p>
+
+</body>
+</html>
